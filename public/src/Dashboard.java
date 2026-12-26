@@ -1,3 +1,4 @@
+/* The first window: the choice of a card, the export and import of the tables as CSV and the sound. */
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
@@ -32,9 +33,6 @@ public class Dashboard extends JFrame{
     private JButton exportButton;
     private JButton importButton;
     private JSlider slider1;
-    /*
-     * Controls sound playback
-     */
     private static Clip clip;
     private static boolean isLockedOut = false;
     private static long lockoutEndTime;
@@ -64,7 +62,6 @@ public class Dashboard extends JFrame{
                         @Override
                         public void actionPerformed(ActionEvent e) {
                             int selectedCardId = comboBoxCard.getSelectedIndex();
-//                            System.out.println("Selected Card ID: " + selectedCardId);
                         }
                     });
                 }
@@ -96,9 +93,6 @@ public class Dashboard extends JFrame{
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (clip != null && clip.isRunning()) {
-                    /*
-                     * Stop the sound before closing
-                     */
                     clip.stop();
                 }
                 dispose();
@@ -220,9 +214,6 @@ public class Dashboard extends JFrame{
                 while ((line = br.readLine()) != null) {
                     String[] values = line.split(",");
                     for (int i = 0; i < values.length; i++) {
-                        /*
-                         * Use trim() to remove whitespace
-                         */
                         insertStatement.setString(i + 1, values[i].trim());
                     }
                     insertStatement.executeUpdate();
@@ -247,14 +238,8 @@ public class Dashboard extends JFrame{
     public static void playSound() {
         try {
             if (clip != null && clip.isRunning()) {
-                /*
-                 * Stop the sound if it is already playing
-                 */
                 clip.stop();
             }
-            /*
-             * The rest of the sound loading and playback code...
-             */
         } catch (Exception e) {
             e.printStackTrace();
         }

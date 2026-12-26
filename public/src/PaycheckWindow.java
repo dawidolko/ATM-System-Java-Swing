@@ -1,3 +1,4 @@
+/* The withdrawal window: checks the balance, lowers it and records the transaction. */
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -44,9 +45,6 @@ public class PaycheckWindow extends JFrame{
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    /*
-                     * Simulates clicking the Enter button
-                     */
                     enterButtonPaycheck.doClick();
                 }
             }

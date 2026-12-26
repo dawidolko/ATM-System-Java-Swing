@@ -1,3 +1,4 @@
+/* The window with the transactions of a card, which can be deleted there. */
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
@@ -59,9 +60,6 @@ public class HistoryWindow extends JFrame{
     private void toggleTableEditable() {
         MyTableModel myModel = (MyTableModel) tableHistory.getModel();
         myModel.setCellEditable(!myModel.editable);
-        /*
-         * Refresh the table so the changes are visible.
-         */
         tableHistory.repaint();
     }
 
@@ -103,7 +101,7 @@ public class HistoryWindow extends JFrame{
 
     private void loadTransactionHistory() {
         DefaultTableModel model = (DefaultTableModel) tableHistory.getModel();
-        model.setRowCount(0); // Clear the existing data
+        model.setRowCount(0);
 
         String query = "SELECT * FROM tableHistory WHERE karta_id = ? ORDER BY transaction_date DESC";
         try (Connection connection = DatabaseConnector.connect();

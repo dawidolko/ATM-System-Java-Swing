@@ -1,3 +1,4 @@
+/* The PIN window. Too many wrong attempts lock the card for a time, and the window tells how long is left. */
 import javax.swing.*;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
@@ -23,9 +24,6 @@ public class PinWindow extends JFrame{
     private JPanel panelComainPin;
     private JPanel panelEndPin;
     private JPanel panelImagePin;
-    /*
-     * Stores the card type
-     */
     private String selectedCardType;
     private int selectedCardId;
     private static int failedAttempts = 0;
@@ -38,7 +36,6 @@ public class PinWindow extends JFrame{
         this.setContentPane(panelPin);
         this.pack();
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-//        System.out.println(selectedCardId);
         ((AbstractDocument) passwordFieldPin.getDocument()).setDocumentFilter(new DocumentFilter() {
             @Override
             public void replace(DocumentFilter.FilterBypass fb, int offset, int length, String text, AttributeSet attrs) throws BadLocationException {
@@ -97,35 +94,13 @@ public class PinWindow extends JFrame{
         });
     }
 
-//    private void checkPin(String enteredPin) {                                // <--- MainRandowPassword <---
-//        String correctPin = oldMain.generatedPins.get(selectedCardType);
-//        if (correctPin != null && correctPin.equals(enteredPin)) {
-//            // PIN jest poprawny, przechodzimy do MenuWindow
-//            SwingUtilities.invokeLater(() -> {
-//                MenuWindow menuWindow = new MenuWindow();
-//                menuWindow.setVisible(true);
-//            });
-//            dispose();
-//        } else {
-//            // PIN jest niepoprawny
-//            JOptionPane.showMessageDialog(this, "Nieprawidłowy PIN.");
-//        }
-//    }
-
     public static boolean isUserLockedOut() {
-        // Check if the current time is past the lockoutEndTime
         return System.currentTimeMillis() < lockoutEndTime;
     }
 
 
     private void checkPin(String enteredPin) {
-        /*
-         * Check whether the user is currently locked out and whether the lockout has expired.
-         */
         if (System.currentTimeMillis() < lockoutEndTime) {
-            /*
-             * Still locked out: tell the user how long they have to wait.
-             */
             long timeLeft = (lockoutEndTime - System.currentTimeMillis()) / 1000;
             JOptionPane.showMessageDialog(this, "Twoje konto jest zablokowane na wpisywanie hasła. Pozostało " + timeLeft + " sekund.", "Konto Zablokowane", JOptionPane.ERROR_MESSAGE);
             return;
@@ -139,34 +114,19 @@ public class PinWindow extends JFrame{
                 if (resultSet.next()) {
                     String correctPin = resultSet.getString("PIN");
                     if (correctPin.equals(enteredPin)) {
-                        /*
-                         * Reset the attempt counter and the lockout end time
-                         */
                         failedAttempts = 0;
                         lockoutEndTime = 0;
 
-                        /*
-                         * Go to MenuWindow
-                         */
                         SwingUtilities.invokeLater(() -> {
                             MenuWindow menuWindow = new MenuWindow(selectedCardId);
                             menuWindow.setVisible(true);
                         });
                         dispose();
                     } else {
-                        /*
-                         * Increment the attempt counter and lock out if needed
-                         */
                         failedAttempts++;
                         if (failedAttempts >= 3) {
-                            /*
-                             * Lock out for 3 minutes
-                             */
                             lockoutEndTime = System.currentTimeMillis() + (3 * 60 * 1000);
                             JOptionPane.showMessageDialog(this, "Masz blokadę na wpisywanie hasła, zostaniesz przeniesiony do dashboardu.", "Zablokowano dostęp", JOptionPane.ERROR_MESSAGE);
-                            /*
-                             * Redirect to the dashboard or other logic
-                             */
                         } else {
                             JOptionPane.showMessageDialog(this, "Nieprawidłowy PIN. Pozostało prób: " + (3 - failedAttempts), "Błąd", JOptionPane.ERROR_MESSAGE);
                         }
