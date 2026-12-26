@@ -2,6 +2,10 @@
   <a href="https://www.youtube.com/watch?v=PrwN3nVvUKE"><img src="docs/readme/banner.webp" alt="ATM Simulator: the Dashboard and PIN windows of the application" width="100%"></a>
 </p>
 
+<p align="center">
+  <img src="docs/assets/logo.svg" width="96" alt="ATM Simulator logo">
+</p>
+
 # ATM Simulator
 
 A system that simulates the operation of a cash machine, written in Java Swing: cards with a PIN, balance, withdrawals, deposits and transaction history, all stored in MySQL. Written for the object-oriented programming course and documented step by step below, with a screenshot of every window.

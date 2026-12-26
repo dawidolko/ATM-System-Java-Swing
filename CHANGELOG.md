@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- The project has its own logo, shown at the top of the README.
+
 ## 3.1 (2026-12-07)
 
 The ATM simulator now runs in Docker, with an English codebase and a rewritten README.
